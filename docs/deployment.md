@@ -60,8 +60,4 @@ Run **one** app instance. Uploads live on the local filesystem and homepage cach
 ```bash
 pnpm lint && pnpm typecheck && pnpm test && pnpm build
 SEED_DEMO=true pnpm prisma db seed
-pnpm exec playwright install chromium
-pnpm e2e
 ```
-
-E2E assumes a demo-seeded database. `playwright.config.ts` builds the app and starts its own server on port 3003, never reusing a stale listener.

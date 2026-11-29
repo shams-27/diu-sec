@@ -8,7 +8,7 @@ Read `README.md` fully before coding. It is the source of truth. Requirements ar
 - Ambiguity: choose the simplest option, log it in `docs/DECISIONS.md`, continue. Ask only before destructive actions.
 
 ## Stack (do not change without logging in DECISIONS.md)
-Next.js App Router + TypeScript strict, Tailwind + shadcn/ui, PostgreSQL + Prisma, Auth.js (Google, JWT sessions, `@diu.edu.bd` only), Zod, React Hook Form, pdf-lib, qrcode, html5-qrcode, Recharts, Vitest, Playwright, pnpm.
+Next.js App Router + TypeScript strict, Tailwind + shadcn/ui, PostgreSQL + Prisma, Auth.js (Google, JWT sessions, `@diu.edu.bd` only), Zod, React Hook Form, pdf-lib, qrcode, html5-qrcode, Recharts, Vitest, pnpm.
 
 ## Required plugins & skills (already configured in `opencode.json` / `.opencode/skills/`)
 Restart OpenCode after cloning so plugins install. Verify: ask "Tell me about your superpowers" and run `/ponytail`.
@@ -41,7 +41,7 @@ Precedence when they conflict: this file and README > superpowers process > pony
 Matches README module table · Zod-validated · RBAC-checked · audited · loading/empty/error states · responsive · lint+typecheck+tests pass · seed data allows a demo.
 
 ## Useful commands
-`pnpm dev` · `pnpm build` · `pnpm lint` · `pnpm typecheck` · `pnpm test` · `pnpm e2e` · `pnpm prisma migrate dev` · `pnpm prisma db seed`
+`pnpm dev` · `pnpm build` · `pnpm lint` · `pnpm typecheck` · `pnpm test` · `pnpm prisma migrate dev` · `pnpm prisma db seed`
 
 <!-- BEGIN:nextjs-agent-rules -->
 

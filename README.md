@@ -26,7 +26,7 @@ Two apps in one repo:
 | QR | `qrcode` (generate), `html5-qrcode` (scan) |
 | Charts | Recharts |
 | Storage | Local filesystem (`public/uploads`) only; single-instance self-hosted (S3 adapter not wired up) |
-| Tests | Vitest (unit), Playwright (e2e) |
+| Tests | Vitest (unit) |
 | Package manager | pnpm |
 
 Stack is a default. If you change it, update this table and `docs/DECISIONS.md`.
@@ -57,7 +57,6 @@ diu-sec/
 ├── next.config.ts               # Next 16: cache components, Turbopack + Tailwind loader
 ├── eslint.config.mjs            # ESLint 9 + eslint-config-next
 ├── vitest.config.mts            # Vitest 5 unit tests + @ aliases
-├── playwright.config.ts         # Playwright e2e (builds and starts :3003)
 ├── components.json              # shadcn CLI aliases for local UI
 ├── .env.example                 # env template; no secrets
 ├── docs/
@@ -119,8 +118,7 @@ diu-sec/
 │           ├── check-in-scanner.tsx # html5-qrcode (dynamic import)
 │           ├── wing-distribution-chart.tsx # Recharts
 │           └── member-id-card.tsx # canvas PNG + pdf-lib PDF
-├── tests/                       # Vitest unit + layer-boundary tests
-└── e2e/                         # Playwright flows
+└── tests/                       # Vitest unit + layer-boundary tests
 ```
 
 Framework annotations name the primary library for each touchpoint. Each feature lives in one folder per layer: UI in `src/frontend/features/<domain>/`, data and mutations in `src/backend/features/<domain>/`. A route `page.tsx` only holds its `metadata` export and re-exports the feature's page body as default. Frontend files never import Prisma; backend files never import frontend. Adding a feature means adding one folder in each layer plus a thin route.
@@ -145,7 +143,6 @@ pnpm dev                        # http://localhost:3000
 | `pnpm lint` | ESLint |
 | `pnpm typecheck` | `tsc --noEmit` |
 | `pnpm test` | Vitest |
-| `pnpm e2e` | Playwright |
 | `pnpm prisma studio` | DB browser |
 
 Production setup is in [docs/deployment.md](docs/deployment.md). Only single-instance self-hosting is supported right now; Vercel/serverless is not.
@@ -341,7 +338,7 @@ Work in phases. Finish each phase (it builds, lints, typechecks, and works) befo
 ### Phase 9 — Hardening
 - [x] Shared Postgres rate limiting on public forms; honeypot on `/join` and `/contact`
 - [x] SEO, sitemap, OG images, a11y pass, Lighthouse ≥ 90
-- [x] Playwright e2e for: join flow, registration + check-in, cert issue + verify, RBAC denial
+- [x] Browser flows now require manual verification before cutover; Playwright e2e removed (decision #145)
 - [x] Deployment docs (single-instance self-hosted + managed Postgres)
 
 ---
