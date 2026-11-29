@@ -10,7 +10,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-11-28-step6-final-parity-cutover-design.md`; `diu-sec-api/docs/deployment.md`; `diu-sec-web/docs/deployment.md`; `docs/DECISIONS.md` row 127.
 
-**Status (2026-11-29):** Exact visual parity is PASS — all 80 baselines at 360×740 and 1440×900 are zero-diff, baseline integrity is proven, and API/web gates are green (see `2026-11-29-exact-visual-parity.md`, Task 14). Cutover remains BLOCKED on the five operator inputs from Task 1 and a GO from the staging rehearsal in Task 2. Nothing in this plan has been executed against production.
+**Status (2026-11-29):** Exact visual parity is PASS — all 80 baselines at 360×740 and 1440×900 are zero-diff, baseline integrity is proven, and API/web gates are green (see `2026-11-29-exact-visual-parity.md`, Task 14). A local `http://localhost` rehearsal passed the proxy, forged-header, audit-trigger, smoke and metadata checks (see `.superpowers/sdd/2026-11-29-live-cutover/progress.md`); interactive Google sign-in and the restored-copy staging rehearsal are still outstanding. Cutover remains BLOCKED on the five operator inputs from Task 1 and a staging GO. Nothing in this plan has been executed against production.
 
 ## Global Constraints
 
