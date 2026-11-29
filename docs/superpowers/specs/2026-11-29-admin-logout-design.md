@@ -21,6 +21,7 @@ The admin shell has a role badge and a "View site" link but no way to end a sess
 
 ## Implementation
 - `diu-sec-web/src/shared/shell/AdminShell.tsx`: import the existing `SignOutButton`, render it in the header's right-hand cluster after "View site".
+- `diu-sec-web/src/features/auth/AuthButtons.tsx`: keep success behavior. Its failure path currently swallows a failed logout POST and reloads while the HttpOnly cookie is still present, so show an inline `Could not sign out. Please try again.` alert and stay on the admin page instead. This is the builder's call within the approved design; the error state is outside the visual baselines.
 - `diu-sec/src/app/admin/layout.tsx`: import `signOut`, add an inline server-action form with a button using the same class string as `SignOutButton`, in the same position.
 - `diu-sec-web/e2e/rbac.spec.ts`: add a browser test that injects a signed session cookie, clicks "Sign out", and asserts the admin sign-in prompt appears (proves the cookie is cleared end to end).
 - `docs/DECISIONS.md`: append the parity decision (new row, supersedes #90 only for this UI).
