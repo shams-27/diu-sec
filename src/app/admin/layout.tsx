@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
-import { auth } from "@/backend/shared/auth";
+import { auth, signOut } from "@/backend/shared/auth";
 import { AdminSidebar } from "@/frontend/shared/shell/admin-sidebar";
 
 // Auth is per-request, so this shell blocks instead of prerendering.
@@ -42,6 +42,11 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             >
               View site
             </Link>
+            <form action={async () => { "use server"; await signOut({ redirectTo: "/" }); }}>
+              <button type="submit" className="border-2 border-foreground bg-card px-4 py-2 font-mono text-sm font-semibold uppercase tracking-wide text-foreground hover:bg-muted disabled:opacity-60">
+                Sign out
+              </button>
+            </form>
           </div>
         </header>
         <main id="main" className="flex-1 px-4 py-8 sm:px-6">
