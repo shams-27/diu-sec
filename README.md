@@ -2,12 +2,20 @@
 
 Official platform for the **Software Engineering Club (DIU SEC)**, Daffodil International University (Dept. of Software Engineering, code `35`).
 
-Two apps in one repo:
+This repo is the **original Next.js reference implementation**. The active rewrite is split into sibling repos:
+
+| Repo | Role | Stack |
+|---|---|---|
+| [`diu-sec-web`](../diu-sec-web) | Active SPA frontend (public site + admin panel) | React 19, React Router 7, Vite 8, Tailwind 4, Vitest |
+| [`diu-sec-api`](../diu-sec-api) | Active API backend | Express 5, TypeScript, Prisma 6, PostgreSQL, Zod, Vitest |
+| `diu-sec` (this repo) | Reference/parity baseline during cutover | Next.js 16, React 19, Prisma 6, Auth.js, Vitest |
+
+Two apps in this reference repo:
 
 - **Public Website** — 14 modules (club intro, committee, wings, membership, events, magazine, hall of fame, projects, certificate verification, notices, resources, partners, gallery, FAQ/contact).
 - **Admin Panel** — 12 modules (A-01 to A-12) to manage everything above, with RBAC, SSO and immutable audit logs.
 
-> **For OpenCode / AI agents:** read this whole file first, then follow [Build Order](#build-order) one phase at a time. This README is the source of truth. Do not invent features outside it. If something is ambiguous, pick the simplest option, record it in `docs/DECISIONS.md`, and continue.
+> **For OpenCode / AI agents:** read this whole file first, then follow [Build Order](#build-order) one phase at a time. This README is the source of truth for the reference app. Do not invent features outside it. If something is ambiguous, pick the simplest option, record it in `docs/DECISIONS.md`, and continue.
 
 ---
 
@@ -40,7 +48,7 @@ Configured in `opencode.json`:
 - **superpowers** plugin (`obra/superpowers`): brainstorm, plan, TDD, debugging and verification skills.
 - **ponytail** plugin (`@dietrichgebert/ponytail`): minimal-code discipline; `/ponytail`, `/ponytail-review`, `/ponytail-audit`.
 - **UI/UX Pro Max** skill + `design-system`, `ui-styling`, `brand` skills: design system generation for every UI phase. The repo-local `.opencode/skills/` path is absent, so the global skill is used (decision #7).
-- **context7** MCP (live library docs) and **playwright** MCP (browser verification).
+- **context7** MCP (live library docs) and **playwright** MCP (browser automation tool, if configured; no Playwright e2e suite is kept in this repo).
 
 Requirements: Node 20+, Python 3 (UI/UX Pro Max search script), git. Restart OpenCode after cloning so plugins install.
 Targets **OpenCode 2**: ponytail uses the `plugins` key; superpowers is listed under `plugin` (its documented key). If superpowers does not load (ask "Tell me about your superpowers"), move it into `plugins`.
